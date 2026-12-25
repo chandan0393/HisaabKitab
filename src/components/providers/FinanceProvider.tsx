@@ -92,6 +92,38 @@ const EMPTY_STATE: AppState = {
 const STORAGE_KEY_PREFIX = "finora_state_v1_";
 const ACTIVE_USER_KEY = "finora_active_user_v1";
 const LOCAL_USERS_KEY = "finora_local_users_v1";
+const REMEMBERED_EMAIL_KEY = "finora_remembered_email_v1";
+
+// Legacy keys before the HisaabKitab -> Finora rename (migrated seamlessly)
+const LEGACY_PREFIX = "hisaab" + "kitab_";
+
+function migrateLegacyStorageKeys() {
+  if (typeof window === "undefined") return;
+  try {
+    const legacyUsersKey = `${LEGACY_PREFIX}local_users_v1`;
+    const legacyActiveKey = `${LEGACY_PREFIX}active_user_v1`;
+    const legacyStatePrefix = `${LEGACY_PREFIX}state_v1_`;
+
+    if (!localStorage.getItem(LOCAL_USERS_KEY) && localStorage.getItem(legacyUsersKey)) {
+      localStorage.setItem(LOCAL_USERS_KEY, localStorage.getItem(legacyUsersKey)!);
+    }
+    if (!localStorage.getItem(ACTIVE_USER_KEY) && localStorage.getItem(legacyActiveKey)) {
+      localStorage.setItem(ACTIVE_USER_KEY, localStorage.getItem(legacyActiveKey)!);
+    }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(legacyStatePrefix)) {
+        const nextKey = STORAGE_KEY_PREFIX + k.slice(legacyStatePrefix.length);
+        if (!localStorage.getItem(nextKey)) {
+          const val = localStorage.getItem(k);
+          if (val) localStorage.setItem(nextKey, val);
+        }
+      }
+    }
+  } catch {
+    // ignore storage access issues
+  }
+}
 
 interface LocalUserRecord {
   id: string;
@@ -120,7 +152,9 @@ interface FinanceContextValue {
   lockSessionNow: () => void;
 
   // Auth
-  signInLocal: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  hasSavedLocalAccounts: boolean;
+  rememberedEmail: string;
+  signInLocal: (email: string, password: string, remember?: boolean) => Promise<{ ok: boolean; error?: string }>;
   signUpLocal: (name: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   signInSupabase: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   signUpSupabase: (name: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
@@ -245,6 +279,8 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const [sessionLocked, setSessionLocked] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [hasSavedLocalAccounts, setHasSavedLocalAccounts] = useState(false);
+  const [rememberedEmail, setRememberedEmail] = useState("");
   const stateRef = useRef(state);
   stateRef.current = state;
 
@@ -300,6 +336,9 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let mounted = true;
     const init = async () => {
+      // Seamlessly migrate any pre-rename accounts & sessions
+      migrateLegacyStorageKeys();
+
       // Handle URL tab shortcut
       try {
         const params = new URLSearchParams(window.location.search);
@@ -334,11 +373,16 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // Local mode auto-resume
+      // Local mode auto-resume (stays logged in across browser restarts until explicit Sign Out)
       try {
+        const users = loadLocalUsers();
+        if (mounted) {
+          setHasSavedLocalAccounts(users.length > 0);
+          setRememberedEmail(localStorage.getItem(REMEMBERED_EMAIL_KEY) || users[users.length - 1]?.email || "");
+        }
         const activeId = localStorage.getItem(ACTIVE_USER_KEY);
         if (activeId) {
-          const user = loadLocalUsers().find((u) => u.id === activeId);
+          const user = users.find((u) => u.id === activeId);
           if (user && mounted) {
             const prof: UserProfile = {
               id: user.id,
@@ -458,7 +502,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
       }
       const users = loadLocalUsers();
       if (users.some((u) => u.email === normalized)) {
-        return { ok: false, error: "An account with this email already exists. Please sign in." };
+        return { ok: false, error: "An account with this email already exists. Switch to Sign In." };
       }
       const user: LocalUserRecord = {
         id: makeId("usr"),
@@ -469,6 +513,9 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
       };
       saveLocalUsers([...users, user]);
       localStorage.setItem(ACTIVE_USER_KEY, user.id);
+      localStorage.setItem(REMEMBERED_EMAIL_KEY, normalized);
+      setHasSavedLocalAccounts(true);
+      setRememberedEmail(normalized);
       const prof: UserProfile = {
         id: user.id,
         name: user.name,
@@ -484,14 +531,20 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signInLocal = useCallback(
-    async (email: string, password: string) => {
+    async (email: string, password: string, remember = true) => {
       const normalized = email.trim().toLowerCase();
       const users = loadLocalUsers();
       const found = users.find((u) => u.email === normalized);
-      if (!found) return { ok: false, error: "No account found for that email." };
+      if (!found) return { ok: false, error: "No saved account found for that email on this device/browser." };
       const hash = await sha256Hex(`${normalized}:${password}`);
       if (found.passwordHash !== hash) return { ok: false, error: "Incorrect password." };
-      localStorage.setItem(ACTIVE_USER_KEY, found.id);
+      if (remember) {
+        localStorage.setItem(ACTIVE_USER_KEY, found.id);
+      } else {
+        localStorage.removeItem(ACTIVE_USER_KEY);
+      }
+      localStorage.setItem(REMEMBERED_EMAIL_KEY, normalized);
+      setRememberedEmail(normalized);
       const prof: UserProfile = {
         id: found.id,
         name: found.name,
@@ -1521,6 +1574,8 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     unlockWithPin,
     unlockWithBiometric,
     lockSessionNow,
+    hasSavedLocalAccounts,
+    rememberedEmail,
     signInLocal,
     signUpLocal,
     signInSupabase,

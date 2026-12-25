@@ -16,13 +16,30 @@ import { useFinance } from "@/components/providers/FinanceProvider";
 import { LogoMark } from "@/components/ui/Primitives";
 
 export function AuthScreen() {
-  const { supabaseEnabled, signInLocal, signUpLocal, signInSupabase, signUpSupabase } = useFinance();
-  const [mode, setMode] = useState<"signin" | "signup">("signup");
+  const {
+    supabaseEnabled,
+    hasSavedLocalAccounts,
+    rememberedEmail,
+    signInLocal,
+    signUpLocal,
+    signInSupabase,
+    signUpSupabase,
+  } = useFinance();
+  const [mode, setMode] = useState<"signin" | "signup">(
+    hasSavedLocalAccounts ? "signin" : "signup"
+  );
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(rememberedEmail || "");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  React.useEffect(() => {
+    if (hasSavedLocalAccounts) setMode("signin");
+    if (rememberedEmail && !email) setEmail(rememberedEmail);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasSavedLocalAccounts, rememberedEmail]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,11 +51,13 @@ export function AuthScreen() {
           ? await signInSupabase(email, password)
           : await signUpSupabase(name, email, password)
         : mode === "signin"
-        ? await signInLocal(email, password)
+        ? await signInLocal(email, password, rememberMe)
         : await signUpLocal(name, email, password);
 
       if (!res.ok) setError(res.error || "Authentication failed.");
       else if (res.error) setError(res.error);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Authentication failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -208,6 +227,18 @@ export function AuthScreen() {
                   autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 />
               </div>
+
+              {mode === "signin" && (
+                <label className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="h-4 w-4 rounded accent-indigo-500"
+                  />
+                  Keep me signed in on this device
+                </label>
+              )}
 
               {error && (
                 <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-500 dark:text-rose-300">
