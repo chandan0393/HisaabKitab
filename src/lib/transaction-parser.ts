@@ -333,3 +333,32 @@ export function detectRecurringPatterns(transactions: Transaction[]): RecurringP
 
   return patterns.sort((a, b) => b.averageAmount - a.averageAmount);
 }
+
+/**
+ * Splits a multi-message SMS inbox paste (separated by blank lines or repeated
+ * bank SMS headers) and returns every valid debit/credit draft, ignoring OTPs.
+ */
+export function parseMultipleTransactionMessages(
+  bulkText: string,
+  history: Transaction[] = []
+): { drafts: ParsedTransactionDraft[]; skippedOtp: number } {
+  const chunks = bulkText
+    .split(/\n\s*\n+|(?=^\s*(?:Dear Customer|Alert|Your A\/c|INR\s|Rs\.?\s|Paid\s|Sent\s|Debited|Credited))/gim)
+    .map((c) => c.trim())
+    .filter((c) => c.length >= 8);
+
+  const drafts: ParsedTransactionDraft[] = [];
+  let skippedOtp = 0;
+
+  for (const chunk of chunks) {
+    const parsed = parseTransactionText(chunk, { history });
+    if (!parsed) continue;
+    if (parsed.skipped) {
+      skippedOtp++;
+      continue;
+    }
+    drafts.push(parsed);
+  }
+
+  return { drafts, skippedOtp };
+}

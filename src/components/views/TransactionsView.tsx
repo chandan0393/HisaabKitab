@@ -42,7 +42,7 @@ import {
   exportTransactionsExcel,
   parseStatementFile,
 } from "@/lib/export-utils";
-import { detectRecurringPatterns } from "@/lib/transaction-parser";
+import { detectRecurringPatterns, parseMultipleTransactionMessages } from "@/lib/transaction-parser";
 import { AddTransactionModal } from "@/components/modals/AddTransactionModal";
 import {
   EXPENSE_CATEGORIES,
@@ -172,13 +172,33 @@ export function TransactionsView() {
   const handleParseSms = (e: React.FormEvent) => {
     e.preventDefault();
     if (!smsInput.trim()) return;
-    const res = ingestRawNotification(smsInput, { sourceApp: smsApp, platform: "web" });
-    if (res.skipped) {
-      pushToast("Privacy filter triggered", res.message, "info");
-    } else if (!res.ok) {
-      pushToast("Could not parse", res.message, "warning");
-    } else {
-      setSmsInput("");
+    const { drafts, skippedOtp } = parseMultipleTransactionMessages(smsInput, state.transactions);
+    if (drafts.length === 0) {
+      if (skippedOtp > 0) {
+        pushToast("Privacy filter active", `Ignored ${skippedOtp} OTP/security message(s).`, "info");
+      } else {
+        const single = ingestRawNotification(smsInput, { sourceApp: smsApp, platform: "web" });
+        if (single.skipped) pushToast("Privacy filter triggered", single.message, "info");
+        else if (!single.ok) pushToast("Could not parse", single.message, "warning");
+        else setSmsInput("");
+      }
+      return;
+    }
+
+    let detected = 0;
+    let duplicates = 0;
+    for (const draft of drafts) {
+      const res = ingestRawNotification(draft.rawPreview, { sourceApp: draft.paymentMethod || smsApp, platform: "web" });
+      if (res.duplicate) duplicates++;
+      else if (res.ok && !res.skipped) detected++;
+    }
+    setSmsInput("");
+    if (drafts.length > 1 || skippedOtp > 0 || duplicates > 0) {
+      pushToast(
+        `Scanned ${drafts.length} message(s)`,
+        `${detected} new added for categorization${duplicates ? `, ${duplicates} duplicate(s) skipped` : ""}${skippedOtp ? `, ${skippedOtp} OTP(s) ignored` : ""}.`,
+        detected > 0 ? "success" : "info"
+      );
     }
   };
 
@@ -256,12 +276,15 @@ export function TransactionsView() {
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">Notification / SMS Text</label>
-                  <input
-                    className="hk-input"
+                  <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">
+                    Paste 1 or Multiple Bank SMS / UPI Messages (separate with a blank line)
+                  </label>
+                  <textarea
+                    rows={4}
+                    className="hk-input resize-y"
                     value={smsInput}
                     onChange={(e) => setSmsInput(e.target.value)}
-                    placeholder="e.g. Paid ₹450 to Swiggy using Google Pay. UPI Ref: 4369123456"
+                    placeholder={"Paid ₹450 to Swiggy using Google Pay. UPI Ref: 4369123456\n\nYour A/c XX4821 is credited with Rs. 25,000 by Client."}
                   />
                 </div>
               </div>

@@ -1123,7 +1123,8 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
         };
       });
 
-      setDetectedQueueTx(null);
+      const nextPending = updatedList.find((t) => t.id !== id && t.status === "pending_categorization");
+      setDetectedQueueTx(nextPending || null);
       pushToast("Transaction categorized!", `Saved under ${payload.category}.`, "success");
       setTimeout(() => checkBudgetThresholds(updatedList), 60);
     },
