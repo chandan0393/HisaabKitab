@@ -16,7 +16,7 @@ function triggerDownload(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function exportTransactionsCSV(transactions: Transaction[], filename = "hisaabkitab-transactions.csv") {
+export function exportTransactionsCSV(transactions: Transaction[], filename = "finora-transactions.csv") {
   const headers = [
     "Date",
     "Type",
@@ -62,7 +62,7 @@ export function exportTransactionsCSV(transactions: Transaction[], filename = "h
 export function exportTransactionsExcel(
   transactions: Transaction[],
   summaryRows: { Metric: string; Value: string }[] = [],
-  filename = "hisaabkitab-report.xlsx"
+  filename = "finora-report.xlsx"
 ) {
   const wb = XLSX.utils.book_new();
   const txRows = transactions.map((t) => ({
@@ -112,7 +112,7 @@ export function exportFinancialPDF(params: {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(20);
   doc.setFont("helvetica", "bold");
-  doc.text("HisaabKitab", 40, 34);
+  doc.text("Finora", 40, 34);
   doc.setFontSize(11);
   doc.setFont("helvetica", "normal");
   doc.text(`${params.title}  •  Generated ${new Date().toLocaleDateString("en-IN")}`, 40, 54);
@@ -156,7 +156,7 @@ export function exportFinancialPDF(params: {
     styles: { fontSize: 8.5, cellPadding: 5 },
   });
 
-  doc.save(params.filename || "hisaabkitab-financial-report.pdf");
+  doc.save(params.filename || "finora-financial-report.pdf");
 }
 
 /**

@@ -1,4 +1,4 @@
-package com.hisaabkitab.companion
+package com.finora.companion
 
 import android.app.Notification
 import android.service.notification.NotificationListenerService
@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
  * Listens strictly to user-approved payment app notifications (GPay, PhonePe, Paytm, BHIM, Banks).
  * - Immediately ignores OTP, login, PIN, and promotional messages.
  * - Never reads or transmits passwords, OTPs, CVVs, or UPI PINs.
- * - Posts sanitized payment drafts to your HisaabKitab web server over HTTPS.
+ * - Posts sanitized payment drafts to your Finora web server over HTTPS.
  */
 class TransactionNotificationListenerService : NotificationListenerService() {
 
@@ -46,7 +46,7 @@ class TransactionNotificationListenerService : NotificationListenerService() {
         if (TransactionParser.isOtpOrSecurityMessage(combined)) return
         val draft = TransactionParser.parse(combined, sourceApp) ?: return
 
-        val prefs = getSharedPreferences("hisaabkitab_prefs", MODE_PRIVATE)
+        val prefs = getSharedPreferences("finora_prefs", MODE_PRIVATE)
         val serverUrl = prefs.getString("server_url", null)?.trimEnd('/') ?: return
         val pairingToken = prefs.getString("pairing_token", null) ?: return
 

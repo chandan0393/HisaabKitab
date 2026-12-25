@@ -624,7 +624,7 @@ export function answerFinancialQuery(
     const active = data.loans.filter((l) => l.outstandingPrincipal > 0);
     if (active.length === 0) {
       return {
-        content: "You currently have no active loans or EMIs recorded. You're debt-free in HisaabKitab!",
+        content: "You currently have no active loans or EMIs recorded. You're debt-free in Finora!",
         highlights: [{ label: "Monthly EMIs", value: formatCurrency(0, cur), tone: "good" }],
       };
     }

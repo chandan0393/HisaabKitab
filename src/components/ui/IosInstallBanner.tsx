@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Share, PlusSquare, X, Smartphone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const DISMISS_KEY = "hisaabkitab_ios_banner_dismissed_v1";
+const DISMISS_KEY = "finora_ios_banner_dismissed_v1";
 
 export function IosInstallBanner() {
   const [visible, setVisible] = useState(false);
@@ -45,13 +45,13 @@ export function IosInstallBanner() {
           <div className="flex items-start gap-3">
             <img
               src="/apple-touch-icon.png"
-              alt="HisaabKitab iOS Icon"
+              alt="Finora iOS Icon"
               className="h-11 w-11 rounded-xl shrink-0 shadow-sm"
             />
             <div className="min-w-0 flex-1 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-bold text-[var(--text-primary)] flex items-center gap-1">
-                  <Smartphone className="h-3.5 w-3.5 text-[var(--accent)]" /> Install HisaabKitab on iPhone
+                  <Smartphone className="h-3.5 w-3.5 text-[var(--accent)]" /> Install Finora on iPhone
                 </p>
                 <button
                   type="button"

@@ -93,7 +93,7 @@ export function SettingsView() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `hisaabkitab-encrypted-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `finora-encrypted-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setBackupPwd("");
@@ -225,7 +225,7 @@ export function SettingsView() {
           <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-3 text-xs text-emerald-700 dark:text-emerald-200 flex items-start gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
             <span>
-              <strong>Strict Privacy Pledge:</strong> HisaabKitab never stores UPI PINs, OTPs, CVVs, or banking passwords, and never initiates payments automatically.
+              <strong>Strict Privacy Pledge:</strong> Finora never stores UPI PINs, OTPs, CVVs, or banking passwords, and never initiates payments automatically.
             </span>
           </div>
 

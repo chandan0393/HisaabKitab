@@ -16,7 +16,7 @@ struct ContentView: View {
                 TabView(selection: $selectedTab) {
                     WebAppView(urlString: store.serverURL)
                         .ignoresSafeArea(edges: .bottom)
-                        .tabItem { Label("HisaabKitab", systemImage: "house.fill") }
+                        .tabItem { Label("Finora", systemImage: "house.fill") }
                         .tag(0)
 
                     QuickDetectView()
@@ -36,7 +36,7 @@ struct ContentView: View {
         let context = LAContext()
         var error: NSError?
         if context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) {
-            context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock HisaabKitab") { success, _ in
+            context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock Finora") { success, _ in
                 DispatchQueue.main.async {
                     if success { unlocked = true }
                 }
@@ -54,7 +54,7 @@ struct LockView: View {
             Image(systemName: "faceid")
                 .font(.system(size: 56))
                 .foregroundStyle(.indigo)
-            Text("HisaabKitab Locked")
+            Text("Finora Locked")
                 .font(.title2.bold())
             Button("Unlock with Face ID", action: onUnlock)
                 .buttonStyle(.borderedProminent)
@@ -102,7 +102,7 @@ struct QuickDetectView: View {
                     } label: {
                         HStack {
                             Spacer()
-                            Text(isSending ? "Detecting..." : "Detect & Sync to HisaabKitab")
+                            Text(isSending ? "Detecting..." : "Detect & Sync to Finora")
                                 .bold()
                             Spacer()
                         }
@@ -157,7 +157,7 @@ struct NativeSettingsView: View {
                     Toggle("Lock with Face ID / Passcode", isOn: $store.faceIDEnabled)
                 }
                 Section("Automatic Detection on iOS") {
-                    Text("Use Apple Shortcuts → Automation → Transaction (Apple Pay) or Message (Bank SMS) and select \"Log Transaction to HisaabKitab\" for hands-free logging.")
+                    Text("Use Apple Shortcuts → Automation → Transaction (Apple Pay) or Message (Bank SMS) and select \"Log Transaction to Finora\" for hands-free logging.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

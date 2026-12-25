@@ -89,9 +89,9 @@ const EMPTY_STATE: AppState = {
   firedBudgetAlerts: [],
 };
 
-const STORAGE_KEY_PREFIX = "hisaabkitab_state_v1_";
-const ACTIVE_USER_KEY = "hisaabkitab_active_user_v1";
-const LOCAL_USERS_KEY = "hisaabkitab_local_users_v1";
+const STORAGE_KEY_PREFIX = "finora_state_v1_";
+const ACTIVE_USER_KEY = "finora_active_user_v1";
+const LOCAL_USERS_KEY = "finora_local_users_v1";
 
 interface LocalUserRecord {
   id: string;

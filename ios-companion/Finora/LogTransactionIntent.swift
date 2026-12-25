@@ -5,9 +5,9 @@ import Foundation
 /// Apple Wallet / Pay Transaction Automations, Back Tap, and Action Button.
 @available(iOS 16.0, *)
 struct LogTransactionIntent: AppIntent {
-    static var title: LocalizedStringResource = "Log Transaction to HisaabKitab"
+    static var title: LocalizedStringResource = "Log Transaction to Finora"
     static var description = IntentDescription(
-        "Parses a bank SMS, UPI alert, or Apple Pay text (ignoring OTPs) and sends it securely to HisaabKitab."
+        "Parses a bank SMS, UPI alert, or Apple Pay text (ignoring OTPs) and sends it securely to Finora."
     )
 
     @Parameter(title: "Payment Message or SMS")
@@ -24,19 +24,19 @@ struct LogTransactionIntent: AppIntent {
         let serverURL = UserDefaults.standard.string(forKey: "hk_server_url") ?? ""
         let token = KeychainHelper.read(account: "hk_pairing_token") ?? ""
         guard !serverURL.isEmpty else {
-            return .result(dialog: "Open HisaabKitab iOS app first and set your server URL.")
+            return .result(dialog: "Open Finora iOS app first and set your server URL.")
         }
 
         let status = try await ApiClient.sendTransaction(serverURL: serverURL, token: token, payload: parsed)
         if (200...299).contains(status) {
-            return .result(dialog: "Logged ₹\(Int(parsed.amount)) (\(parsed.type)) to HisaabKitab!")
+            return .result(dialog: "Logged ₹\(Int(parsed.amount)) (\(parsed.type)) to Finora!")
         }
         return .result(dialog: "Could not sync transaction (HTTP \(status)). Check pairing token.")
     }
 }
 
 @available(iOS 16.0, *)
-struct HisaabKitabShortcuts: AppShortcutsProvider {
+struct FinoraShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: LogTransactionIntent(),

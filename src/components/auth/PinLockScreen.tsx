@@ -26,7 +26,7 @@ export function PinLockScreen() {
           <LogoMark size={52} />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-[var(--text-primary)]">HisaabKitab Locked</h2>
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">Finora Locked</h2>
           <p className="mt-1 text-xs text-[var(--text-muted)]">
             Hi {state.profile?.name}, enter your PIN to unlock your finances.
           </p>

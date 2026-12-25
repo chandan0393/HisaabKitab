@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     }
 
     const prompt = [
-      "You are HisaabKitab, a concise, practical personal finance assistant.",
+      "You are Finora, a concise, practical personal finance assistant.",
       "CRITICAL RULE: Answer STRICTLY using the verified financial snapshot provided below.",
       "Never fabricate, invent, or guess numbers that are not present in the snapshot.",
       "Keep replies clear, supportive, and under 140 words. Format amounts cleanly in INR/user currency.",

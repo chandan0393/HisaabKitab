@@ -1,4 +1,4 @@
-# HisaabKitab — Smart Personal Finance & Expense Tracker
+# Finora — Smart Personal Finance & Expense Tracker
 
 A modern, animated, mobile-first Personal Finance Management Web Application built with **Next.js 15 (App Router)**, **React 19**, **Tailwind CSS v4**, **Framer Motion**, **Recharts**, **Supabase / PostgreSQL (RLS)**, **Web Push PWA**, and a companion **Android Notification Listener app** (`/android-companion`).
 
@@ -30,7 +30,7 @@ A modern, animated, mobile-first Personal Finance Management Web Application bui
 ## Project Architecture
 
 ```text
-HisaabKitab/
+Finora/
 ├── android-companion/           # Kotlin Android NotificationListenerService app
 ├── docs/IOS_INTEGRATION.md      # Apple Shortcuts & iOS alternatives guide
 ├── supabase/schema.sql          # PostgreSQL schema with strict Row Level Security

@@ -1,6 +1,6 @@
-name: HisaabKitab
+name: Finora
 options:
-  bundleIdPrefix: com.hisaabkitab
+  bundleIdPrefix: com.finora
   deploymentTarget:
     iOS: "16.0"
   xcodeVersion: "15.4"
@@ -8,23 +8,23 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     TARGETED_DEVICE_FAMILY: "1"
-    PRODUCT_BUNDLE_IDENTIFIER: com.hisaabkitab.ios
+    PRODUCT_BUNDLE_IDENTIFIER: com.finora.ios
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  HisaabKitab:
+  Finora:
     type: application
     platform: iOS
     deploymentTarget: "16.0"
     sources:
-      - path: HisaabKitab
+      - path: Finora
         excludes:
           - Info.plist
     info:
-      path: HisaabKitab/Info.plist
+      path: Finora/Info.plist
     settings:
       base:
-        INFOPLIST_FILE: HisaabKitab/Info.plist
+        INFOPLIST_FILE: Finora/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO

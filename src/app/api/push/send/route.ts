@@ -15,7 +15,7 @@ const PushSendSchema = z.object({
 export async function POST(req: NextRequest) {
   const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const priv = process.env.VAPID_PRIVATE_KEY;
-  const subject = process.env.VAPID_SUBJECT || "mailto:admin@hisaabkitab.app";
+  const subject = process.env.VAPID_SUBJECT || "mailto:admin@finora.app";
 
   if (!pub || !priv) {
     return NextResponse.json(

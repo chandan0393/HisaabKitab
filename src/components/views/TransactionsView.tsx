@@ -374,7 +374,7 @@ export function TransactionsView() {
             <EmptyState
               icon={Repeat}
               title="No recurring payments detected yet"
-              description="As you log monthly bills, rent, EMIs, or SIPs (or mark a transaction as Recurring), HisaabKitab automatically surfaces patterns and expected due dates here."
+              description="As you log monthly bills, rent, EMIs, or SIPs (or mark a transaction as Recurring), Finora automatically surfaces patterns and expected due dates here."
             />
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

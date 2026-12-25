@@ -1,4 +1,4 @@
-package com.hisaabkitab.companion
+package com.finora.companion
 
 import java.time.Instant
 

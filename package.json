@@ -1,8 +1,8 @@
 {
-  "name": "hisaabkitab",
+  "name": "finora",
   "version": "1.0.0",
   "private": true,
-  "description": "Smart Personal Finance & Expense Tracker — HisaabKitab",
+  "description": "Smart Personal Finance & Expense Tracker — Finora",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

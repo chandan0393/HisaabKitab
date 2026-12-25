@@ -65,7 +65,7 @@ export function AuthScreen() {
             <LogoMark size={44} />
             <div>
               <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                HisaabKitab
+                Finora
               </h1>
               <p className="text-xs font-medium text-[var(--text-muted)]">
                 Smart Personal Finance Assistant

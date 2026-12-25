@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>HisaabKitab</string>
+    <string>Finora</string>
     <key>CFBundleIdentifier</key>
-    <string>com.hisaabkitab.ios</string>
+    <string>com.finora.ios</string>
     <key>CFBundleShortVersionString</key>
     <string>1.0.0</string>
     <key>CFBundleVersion</key>
@@ -22,7 +22,7 @@
         <string>UIInterfaceOrientationPortrait</string>
     </array>
     <key>NSFaceIDUsageDescription</key>
-    <string>Use Face ID to securely unlock your HisaabKitab personal finance dashboard.</string>
+    <string>Use Face ID to securely unlock your Finora personal finance dashboard.</string>
     <key>NSUserNotificationsUsageDescription</key>
     <string>Receive alerts for newly detected transactions, upcoming EMIs, and budget thresholds.</string>
     <key>NSAppTransportSecurity</key>

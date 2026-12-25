@@ -1,4 +1,4 @@
-package com.hisaabkitab.companion
+package com.finora.companion
 
 import android.content.Intent
 import android.os.Bundle
@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val prefs = getSharedPreferences("hisaabkitab_prefs", MODE_PRIVATE)
+        val prefs = getSharedPreferences("finora_prefs", MODE_PRIVATE)
 
         setContent {
             var serverUrl by remember { mutableStateOf(prefs.getString("server_url", "https://your-app.vercel.app") ?: "") }
@@ -27,15 +27,15 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(24.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text("HisaabKitab Companion", style = MaterialTheme.typography.headlineSmall)
+                        Text("Finora Companion", style = MaterialTheme.typography.headlineSmall)
                         Text(
-                            "Automatically detects GPay, PhonePe, Paytm, BHIM & bank payment notifications on your Android device and sends sanitized transaction drafts to your HisaabKitab web app.",
+                            "Automatically detects GPay, PhonePe, Paytm, BHIM & bank payment notifications on your Android device and sends sanitized transaction drafts to your Finora web app.",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         OutlinedTextField(
                             value = serverUrl,
                             onValueChange = { serverUrl = it; saved = false },
-                            label = { Text("HisaabKitab Web App URL") },
+                            label = { Text("Finora Web App URL") },
                             modifier = Modifier.fillMaxWidth()
                         )
                         OutlinedTextField(

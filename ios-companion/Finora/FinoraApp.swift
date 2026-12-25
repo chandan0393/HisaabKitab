@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct HisaabKitabApp: App {
+struct FinoraApp: App {
     @StateObject private var store = AppConfigStore()
 
     var body: some Scene {

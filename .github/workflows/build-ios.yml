@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       server_url:
-        description: "Your deployed HisaabKitab HTTPS URL (e.g. https://your-app.vercel.app)"
+        description: "Your deployed Finora HTTPS URL (e.g. https://your-app.vercel.app)"
         required: false
         default: "http://192.168.0.104:3000"
   push:
@@ -24,12 +24,12 @@ jobs:
 
       - name: Generate AppIcon asset catalog from PNG icons
         run: |
-          mkdir -p ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset
-          cp public/icons/icon-512.png ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset/icon-1024.png
-          cat > ios-companion/HisaabKitab/Assets.xcassets/Contents.json <<'EOF'
+          mkdir -p ios-companion/Finora/Assets.xcassets/AppIcon.appiconset
+          cp public/icons/icon-512.png ios-companion/Finora/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          cat > ios-companion/Finora/Assets.xcassets/Contents.json <<'EOF'
           { "info": { "version": 1, "author": "xcode" } }
           EOF
-          cat > ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          cat > ios-companion/Finora/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
           {
             "images": [
               {
@@ -42,14 +42,14 @@ jobs:
             "info": { "version": 1, "author": "xcode" }
           }
           EOF
-          sips -z 1024 1024 ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          sips -z 1024 1024 ios-companion/Finora/Assets.xcassets/AppIcon.appiconset/icon-1024.png
 
       - name: Set default server URL if provided
         if: ${{ github.event.inputs.server_url != '' }}
         env:
           SERVER_URL: ${{ github.event.inputs.server_url }}
         run: |
-          python3 -c 'import os, pathlib; p = pathlib.Path("ios-companion/HisaabKitab/HisaabKitabApp.swift"); p.write_text(p.read_text().replace("http://192.168.0.104:3000", os.environ["SERVER_URL"]))'
+          python3 -c 'import os, pathlib; p = pathlib.Path("ios-companion/Finora/FinoraApp.swift"); p.write_text(p.read_text().replace("http://192.168.0.104:3000", os.environ["SERVER_URL"]))'
 
       - name: Generate Xcode project with XcodeGen
         working-directory: ios-companion
@@ -59,8 +59,8 @@ jobs:
         working-directory: ios-companion
         run: |
           xcodebuild \
-            -project HisaabKitab.xcodeproj \
-            -scheme HisaabKitab \
+            -project Finora.xcodeproj \
+            -scheme Finora \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -69,17 +69,17 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             clean build
 
-      - name: Package HisaabKitab.ipa
+      - name: Package Finora.ipa
         working-directory: ios-companion
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/HisaabKitab.app Payload/
-          zip -r HisaabKitab.ipa Payload
-          ls -lh HisaabKitab.ipa
+          cp -r build/Build/Products/Release-iphoneos/Finora.app Payload/
+          zip -r Finora.ipa Payload
+          ls -lh Finora.ipa
 
-      - name: Upload HisaabKitab.ipa artifact
+      - name: Upload Finora.ipa artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HisaabKitab-iOS-IPA
-          path: ios-companion/HisaabKitab.ipa
+          name: Finora-iOS-IPA
+          path: ios-companion/Finora.ipa
           retention-days: 30

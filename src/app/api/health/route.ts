@@ -13,7 +13,7 @@ export async function GET() {
 
   return NextResponse.json({
     ok: true,
-    app: "HisaabKitab",
+    app: "Finora",
     timestamp: new Date().toISOString(),
     integrations: {
       supabase,

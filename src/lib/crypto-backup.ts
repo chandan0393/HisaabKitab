@@ -55,7 +55,7 @@ export async function encryptBackupJson(payload: unknown, password: string): Pro
 
   return JSON.stringify(
     {
-      app: "HisaabKitab",
+      app: "Finora",
       format: "aes-gcm-v1",
       exportedAt: new Date().toISOString(),
       salt: bytesToBase64(salt),
@@ -70,7 +70,7 @@ export async function encryptBackupJson(payload: unknown, password: string): Pro
 export async function decryptBackupJson<T = unknown>(fileText: string, password: string): Promise<T> {
   const parsed = JSON.parse(fileText);
   if (parsed?.format !== "aes-gcm-v1") {
-    throw new Error("Unsupported backup format. Expected a HisaabKitab encrypted backup.");
+    throw new Error("Unsupported backup format. Expected a Finora encrypted backup.");
   }
   const salt = base64ToBytes(parsed.salt);
   const iv = base64ToBytes(parsed.iv);

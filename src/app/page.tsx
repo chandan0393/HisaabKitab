@@ -15,7 +15,7 @@ export default function HomePage() {
       <div className="min-h-dvh flex flex-col items-center justify-center gap-3 hk-mesh-bg bg-[var(--bg-canvas)]">
         <LogoMark size={52} />
         <p className="text-sm font-semibold text-[var(--text-muted)] animate-pulse">
-          Loading HisaabKitab...
+          Loading Finora...
         </p>
       </div>
     );

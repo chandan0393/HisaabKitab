@@ -53,7 +53,7 @@ export function NotificationsView() {
       pushToast("Browser notifications enabled!", "You will receive live transaction & budget alerts.", "success");
       navigator.serviceWorker?.ready
         .then((reg) =>
-          reg.showNotification("HisaabKitab Alerts Active", {
+          reg.showNotification("Finora Alerts Active", {
             body: "You're all set for real-time finance alerts!",
             icon: "/icon.svg",
           })

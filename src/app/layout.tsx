@@ -3,7 +3,7 @@ import "./globals.css";
 import { FinanceProvider } from "@/components/providers/FinanceProvider";
 
 export const metadata: Metadata = {
-  title: "HisaabKitab — Smart Personal Finance & Expense Tracker",
+  title: "Finora — Smart Personal Finance & Expense Tracker",
   description:
     "Track expenses, income, bank balances, EMIs, budgets, savings goals, investments, and auto-detected UPI transactions with intelligent insights.",
   manifest: "/manifest.webmanifest",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "HisaabKitab",
+    title: "Finora",
   },
   formatDetection: {
     telephone: false,

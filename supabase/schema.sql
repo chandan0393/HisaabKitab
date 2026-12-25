@@ -1,5 +1,5 @@
 -- ============================================================================
--- HisaabKitab — Production PostgreSQL / Supabase Schema
+-- Finora — Production PostgreSQL / Supabase Schema
 -- Strictly enforces user-specific data isolation via Row Level Security (RLS).
 -- Never stores UPI PINs, banking passwords, or OTPs.
 -- Run this entire file in your Supabase SQL Editor.

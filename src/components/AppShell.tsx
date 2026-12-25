@@ -117,7 +117,7 @@ export function AppShell() {
             <LogoMark size={34} />
             {!collapsed && (
               <div className="text-left">
-                <p className="text-sm font-extrabold tracking-tight text-[var(--text-primary)]">HisaabKitab</p>
+                <p className="text-sm font-extrabold tracking-tight text-[var(--text-primary)]">Finora</p>
                 <p className="text-[10px] font-medium text-[var(--text-muted)]">Smart Finance</p>
               </div>
             )}
@@ -206,7 +206,7 @@ export function AppShell() {
               <kbd className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-semibold">Ctrl K</kbd>
             </button>
             <span className="sm:hidden text-sm font-extrabold tracking-tight text-[var(--text-primary)] truncate">
-              {NAV_ITEMS.find((n) => n.id === activeTab)?.label || "HisaabKitab"}
+              {NAV_ITEMS.find((n) => n.id === activeTab)?.label || "Finora"}
             </span>
           </div>
 

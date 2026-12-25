@@ -1,5 +1,5 @@
-/* HisaabKitab Service Worker — Offline Shell & Web Push Notifications */
-const CACHE_NAME = "hisaabkitab-v1";
+/* Finora Service Worker — Offline Shell & Web Push Notifications */
+const CACHE_NAME = "finora-v1";
 const STATIC_ASSETS = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -35,10 +35,10 @@ self.addEventListener("fetch", (event) => {
 
 self.addEventListener("push", (event) => {
   let payload = {
-    title: "HisaabKitab",
+    title: "Finora",
     body: "You have a new financial alert.",
     url: "/",
-    tag: "hisaabkitab-alert",
+    tag: "finora-alert",
   };
   try {
     if (event.data) {
@@ -53,7 +53,7 @@ self.addEventListener("push", (event) => {
       body: payload.body,
       icon: "/icon.svg",
       badge: "/icon.svg",
-      tag: payload.tag || "hisaabkitab-alert",
+      tag: payload.tag || "finora-alert",
       data: { url: payload.url || "/" },
       vibrate: [120, 40, 120],
       actions: payload.actions || [
