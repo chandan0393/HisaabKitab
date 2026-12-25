@@ -1,0 +1,85 @@
+name: Build iOS App (.ipa)
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Your deployed HisaabKitab HTTPS URL (e.g. https://your-app.vercel.app)"
+        required: false
+        default: "http://192.168.0.104:3000"
+  push:
+    paths:
+      - "ios-companion/**"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate AppIcon asset catalog from PNG icons
+        run: |
+          mkdir -p ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset
+          cp public/icons/icon-512.png ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          cat > ios-companion/HisaabKitab/Assets.xcassets/Contents.json <<'EOF'
+          { "info": { "version": 1, "author": "xcode" } }
+          EOF
+          cat > ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          {
+            "images": [
+              {
+                "filename": "icon-1024.png",
+                "idiom": "universal",
+                "platform": "ios",
+                "size": "1024x1024"
+              }
+            ],
+            "info": { "version": 1, "author": "xcode" }
+          }
+          EOF
+          sips -z 1024 1024 ios-companion/HisaabKitab/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+      - name: Set default server URL if provided
+        if: ${{ github.event.inputs.server_url != '' }}
+        env:
+          SERVER_URL: ${{ github.event.inputs.server_url }}
+        run: |
+          python3 -c 'import os, pathlib; p = pathlib.Path("ios-companion/HisaabKitab/HisaabKitabApp.swift"); p.write_text(p.read_text().replace("http://192.168.0.104:3000", os.environ["SERVER_URL"]))'
+
+      - name: Generate Xcode project with XcodeGen
+        working-directory: ios-companion
+        run: xcodegen generate
+
+      - name: Build unsigned iOS Release app
+        working-directory: ios-companion
+        run: |
+          xcodebuild \
+            -project HisaabKitab.xcodeproj \
+            -scheme HisaabKitab \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package HisaabKitab.ipa
+        working-directory: ios-companion
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/HisaabKitab.app Payload/
+          zip -r HisaabKitab.ipa Payload
+          ls -lh HisaabKitab.ipa
+
+      - name: Upload HisaabKitab.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HisaabKitab-iOS-IPA
+          path: ios-companion/HisaabKitab.ipa
+          retention-days: 30

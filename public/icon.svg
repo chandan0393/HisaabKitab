@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="hk-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="hk-gold" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#hk-bg)"/>
+  <path d="M36 30h44c8 0 14 6 14 14v40c0 8-6 14-14 14H36c-4 0-6-2-6-6V36c0-4 2-6 6-6z" fill="white" fill-opacity="0.16"/>
+  <path d="M44 42h36M44 54h36M44 54c12 0 19 6 19 16 0 9-7 15-19 15h-2l22 17" stroke="url(#hk-gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="34" r="10" fill="#34D399"/>
+  <circle cx="94" cy="34" r="5" fill="#FFFFFF"/>
+</svg>
