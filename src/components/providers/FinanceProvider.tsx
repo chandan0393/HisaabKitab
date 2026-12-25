@@ -42,7 +42,6 @@ import type {
 export const DEFAULT_DASHBOARD_WIDGETS: DashboardWidgetId[] = [
   "pending_detected",
   "kpis",
-  "health_score",
   "cashflow_chart",
   "category_chart",
   "budgets_preview",

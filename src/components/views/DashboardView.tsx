@@ -39,7 +39,7 @@ import {
   getPreviousMonthKey,
 } from "@/lib/analytics";
 import { currentMonthKey, formatCurrency, getCategoryColor, monthKeyFromIso } from "@/lib/format";
-import { AnimatedMoney, Badge, Modal, ProgressRing } from "@/components/ui/Primitives";
+import { AnimatedMoney, Modal, ProgressRing } from "@/components/ui/Primitives";
 import { WalletCardCarousel } from "@/components/ui/WalletCard";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { TransactionTimeline } from "@/components/ui/TransactionTimeline";
@@ -57,7 +57,6 @@ const RANGE_OPTIONS: { id: RangeKey; label: string }[] = [
 const WIDGET_LABELS: Record<DashboardWidgetId, string> = {
   pending_detected: "Detected Transactions Prompt",
   kpis: "Financial Overview Metrics",
-  health_score: "Financial Health Score",
   cashflow_chart: "Income vs Expense Chart",
   category_chart: "Category Spending Donut",
   budgets_preview: "Monthly Budgets",
@@ -185,10 +184,6 @@ export function DashboardView() {
     metrics.lastMonthIncome > 0
       ? Math.round(((metrics.monthlyIncome - metrics.lastMonthIncome) / metrics.lastMonthIncome) * 100)
       : null;
-  const expenseRatio =
-    metrics.monthlyIncome > 0
-      ? Math.min(200, Math.round((metrics.monthlyExpenses / metrics.monthlyIncome) * 100))
-      : 0;
 
   const hasData =
     state.accounts.length > 0 ||
@@ -212,13 +207,6 @@ export function DashboardView() {
 
   const accountNameById = (id: string | null) =>
     state.accounts.find((a) => a.id === id)?.name || "Unlinked";
-
-  const healthColor =
-    metrics.healthScore.score >= 75
-      ? "var(--accent)"
-      : metrics.healthScore.score >= 50
-      ? "var(--warning)"
-      : "var(--danger)";
 
   return (
     <div className="space-y-6">
@@ -616,102 +604,38 @@ export function DashboardView() {
         </section>
       )}
 
-      {/* TIMELINE + FINANCIAL HEALTH */}
-      <section className="grid lg:grid-cols-12 gap-5">
-        {isVisible("recent_transactions") && (
-          <div className={`hk-card p-6 ${isVisible("health_score") ? "lg:col-span-7" : "lg:col-span-12"}`}>
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h2 className="text-base font-bold tracking-tight text-[var(--text-primary)]">
-                  Recent Transactions
-                </h2>
-                <p className="text-xs text-[var(--text-muted)]">
-                  Click any entry for details · swipe left on mobile for quick actions
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab("transactions")}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] hover:underline cursor-pointer"
-              >
-                View All <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            <TransactionTimeline
-              transactions={recentTx}
-              currency={cur}
-              accountNameById={accountNameById}
-              onQuickCategorize={(id, category) => categorizeTransaction(id, { category })}
-              onDelete={deleteTransaction}
-              onToggleReimbursed={(tx) => updateTransaction(tx.id, { reimbursed: !tx.reimbursed })}
-              emptyMessage="No transactions recorded yet. Click 'Log Transaction' or 'Test Detection' to begin."
-            />
-          </div>
-        )}
-
-        {isVisible("health_score") && (
-          <div className={`hk-card p-6 flex flex-col justify-between gap-5 ${isVisible("recent_transactions") ? "lg:col-span-5" : "lg:col-span-12"}`}>
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h2 className="text-base font-bold tracking-tight text-[var(--text-primary)]">
-                  Financial Health
-                </h2>
-                <p className="text-xs text-[var(--text-muted)]">Live monthly discipline score</p>
-              </div>
-              <Badge
-                tone={
-                  metrics.healthScore.score >= 75
-                    ? "success"
-                    : metrics.healthScore.score >= 50
-                    ? "warning"
-                    : "danger"
-                }
-              >
-                {metrics.healthScore.grade}
-              </Badge>
-            </div>
-
-            <div className="flex items-center gap-6">
-              <ProgressRing percent={metrics.healthScore.score} size={118} stroke={10} color={healthColor}>
-                <span className="text-3xl font-extrabold tracking-tight tabular-nums text-[var(--text-primary)] leading-none">
-                  {metrics.healthScore.score}
-                </span>
-                <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  / 100
-                </span>
-              </ProgressRing>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                {metrics.healthScore.summary}
+      {/* TIMELINE */}
+      {isVisible("recent_transactions") && (
+        <section className="hk-card p-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-base font-bold tracking-tight text-[var(--text-primary)]">
+                Recent Transactions
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                Click any entry for details · swipe left on mobile for quick actions
               </p>
             </div>
-
-            <div className="space-y-3 border-t border-[var(--border-subtle)] pt-4">
-              {metrics.healthScore.factors.map((f) => (
-                <div key={f.label}>
-                  <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-semibold text-[var(--text-primary)]">{f.label}</span>
-                    <span className="tabular-nums text-[var(--text-muted)]">{f.score} / {f.max}</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-[var(--bg-muted)] overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${(f.score / f.max) * 100}%` }}
-                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full rounded-full"
-                      style={{ backgroundColor: healthColor }}
-                    />
-                  </div>
-                </div>
-              ))}
-              <div className="flex justify-between pt-2 text-[11px] text-[var(--text-muted)]">
-                <span>Expense Ratio: <strong className="text-[var(--text-primary)] tabular-nums">{expenseRatio}%</strong></span>
-                <span>EMI Burden: <strong className="text-[var(--text-primary)] tabular-nums">{metrics.emiToIncomeRatio.toFixed(0)}%</strong></span>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("transactions")}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] hover:underline cursor-pointer"
+            >
+              View All <ChevronRight className="h-3.5 w-3.5" />
+            </button>
           </div>
-        )}
-      </section>
+
+          <TransactionTimeline
+            transactions={recentTx}
+            currency={cur}
+            accountNameById={accountNameById}
+            onQuickCategorize={(id, category) => categorizeTransaction(id, { category })}
+            onDelete={deleteTransaction}
+            onToggleReimbursed={(tx) => updateTransaction(tx.id, { reimbursed: !tx.reimbursed })}
+            emptyMessage="No transactions recorded yet. Click 'Log Transaction' or 'Test Detection' to begin."
+          />
+        </section>
+      )}
 
       {/* BOTTOM BENTO: Budgets · Savings Goals · Upcoming EMIs */}
       <section className="grid md:grid-cols-3 gap-5">

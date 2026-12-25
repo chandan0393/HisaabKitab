@@ -30,7 +30,7 @@ create table if not exists public.profiles (
     "unusualSpending": true,
     "monthlySummary": true
   }'::jsonb,
-  dashboard_layout jsonb not null default '["kpis","pending_detected","charts","health_score","budgets_preview","upcoming_emis","goals_preview"]'::jsonb,
+  dashboard_layout jsonb not null default '["kpis","pending_detected","charts","budgets_preview","upcoming_emis","goals_preview"]'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

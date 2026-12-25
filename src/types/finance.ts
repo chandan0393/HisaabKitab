@@ -271,7 +271,6 @@ export interface PairedDevice {
 export type DashboardWidgetId =
   | "kpis"
   | "pending_detected"
-  | "health_score"
   | "cashflow_chart"
   | "category_chart"
   | "budgets_preview"

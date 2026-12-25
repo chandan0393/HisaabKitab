@@ -1,5 +1,5 @@
 /* Finora Service Worker — Offline Shell & Web Push Notifications */
-const CACHE_NAME = "finora-v2";
+const CACHE_NAME = "finora-v3";
 const STATIC_ASSETS = ["./", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
