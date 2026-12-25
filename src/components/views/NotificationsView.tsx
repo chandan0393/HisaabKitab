@@ -110,7 +110,7 @@ export function NotificationsView() {
                 type="checkbox"
                 checked={state.settings.notifications[p.key]}
                 onChange={(e) => updateNotificationPrefs({ [p.key]: e.target.checked })}
-                className="h-4 w-4 mt-0.5 accent-indigo-500 shrink-0"
+                className="h-4 w-4 mt-0.5 accent-[#16a36a] shrink-0"
               />
             </label>
           ))}

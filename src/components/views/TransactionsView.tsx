@@ -29,13 +29,13 @@ import {
 import { useFinance } from "@/components/providers/FinanceProvider";
 import { Badge, EmptyState, Modal } from "@/components/ui/Primitives";
 import {
-  CATEGORY_EMOJI,
   currentMonthKey,
   formatCurrency,
   formatShortDate,
-  getCategoryColor,
   monthKeyFromIso,
 } from "@/lib/format";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { TransactionTimeline } from "@/components/ui/TransactionTimeline";
 import {
   exportFinancialPDF,
   exportTransactionsCSV,
@@ -68,6 +68,7 @@ export function TransactionsView() {
     state,
     deleteTransaction,
     updateTransaction,
+    categorizeTransaction,
     importTransactions,
     openCategorizeModal,
     ingestRawNotification,
@@ -76,6 +77,7 @@ export function TransactionsView() {
 
   const cur = state.settings.currency;
   const [subView, setSubView] = useState<SubView>("ledger");
+  const [ledgerDisplay, setLedgerDisplay] = useState<"timeline" | "table">("timeline");
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<"all" | "expense" | "income" | "pending" | "reimbursable" | "duplicate">("all");
   const [catFilter, setCatFilter] = useState("all");
@@ -356,8 +358,8 @@ export function TransactionsView() {
               const total = incomeBySource.find((x) => x.source === src)?.amount || 0;
               return (
                 <div key={src} className="flex items-center justify-between rounded-xl bg-[var(--bg-muted)]/60 px-3.5 py-2.5 text-xs">
-                  <span className="font-semibold text-[var(--text-secondary)]">
-                    {CATEGORY_EMOJI[src]} {src}
+                  <span className="inline-flex items-center gap-2.5 font-semibold text-[var(--text-secondary)]">
+                    <CategoryIcon category={src} size="sm" tone="income" /> {src}
                   </span>
                   <span className="font-bold tabular-nums text-emerald-500">{formatCurrency(total, cur)}</span>
                 </div>
@@ -483,14 +485,32 @@ export function TransactionsView() {
                   </button>
                 ))}
               </div>
-              <select
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-1 text-xs"
-                value={accountFilter}
-                onChange={(e) => setAccountFilter(e.target.value)}
-              >
-                <option value="all">All Accounts</option>
-                {state.accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-              </select>
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 text-[11px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setLedgerDisplay("timeline")}
+                    className={`rounded-md px-2.5 py-1 cursor-pointer transition ${ledgerDisplay === "timeline" ? "bg-[var(--text-primary)] text-[var(--bg-surface)]" : "text-[var(--text-muted)]"}`}
+                  >
+                    Timeline
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLedgerDisplay("table")}
+                    className={`rounded-md px-2.5 py-1 cursor-pointer transition ${ledgerDisplay === "table" ? "bg-[var(--text-primary)] text-[var(--bg-surface)]" : "text-[var(--text-muted)]"}`}
+                  >
+                    Table
+                  </button>
+                </div>
+                <select
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-1 text-xs"
+                  value={accountFilter}
+                  onChange={(e) => setAccountFilter(e.target.value)}
+                >
+                  <option value="all">All Accounts</option>
+                  {state.accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                </select>
+              </div>
             </div>
           </div>
 
@@ -506,6 +526,18 @@ export function TransactionsView() {
                 </button>
               }
             />
+          ) : ledgerDisplay === "timeline" ? (
+            <div className="hk-card p-5">
+              <TransactionTimeline
+                transactions={filtered}
+                currency={cur}
+                accountNameById={(id) => state.accounts.find((a) => a.id === id)?.name || "Unlinked"}
+                onQuickCategorize={(id, category) => categorizeTransaction(id, { category })}
+                onEdit={(tx) => { setEditTx(tx); setAddOpen(true); }}
+                onDelete={deleteTransaction}
+                onToggleReimbursed={(tx) => updateTransaction(tx.id, { reimbursed: !tx.reimbursed })}
+              />
+            </div>
           ) : (
             <div className="hk-card overflow-hidden">
               <div className="overflow-x-auto">
@@ -525,12 +557,11 @@ export function TransactionsView() {
                       <tr key={tx.id} className="hover:bg-[var(--bg-muted)]/35 transition">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3 min-w-[180px]">
-                            <span
-                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-base"
-                              style={{ background: `${getCategoryColor(tx.category)}20` }}
-                            >
-                              {CATEGORY_EMOJI[tx.category] || "📌"}
-                            </span>
+                            <CategoryIcon
+                              category={tx.category}
+                              size="sm"
+                              tone={tx.type === "income" ? "income" : tx.status === "pending_categorization" ? "warning" : "neutral"}
+                            />
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="font-semibold text-[var(--text-primary)] truncate">

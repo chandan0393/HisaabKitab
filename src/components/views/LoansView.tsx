@@ -196,7 +196,7 @@ export function LoansView() {
                       initial={{ width: 0 }}
                       animate={{ width: `${repaidPct}%` }}
                       transition={{ duration: 0.7 }}
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500"
+                      className="h-full rounded-full bg-[var(--accent)]"
                     />
                   </div>
                 </div>
@@ -377,9 +377,9 @@ export function LoansView() {
                       {formatCurrency(Math.max(0, baseAmort.totalInterest - prepayAmort.totalInterest), cur)}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
-                    <p className="text-xs font-semibold text-indigo-500">Tenure Reduced By</p>
-                    <p className="text-2xl font-extrabold tabular-nums text-[var(--accent)] mt-1">
+                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                    <p className="text-xs font-semibold text-[var(--text-secondary)]">Tenure Reduced By</p>
+                    <p className="text-2xl font-extrabold tabular-nums text-[var(--text-primary)] mt-1">
                       {Math.max(0, baseAmort.monthsToClose - prepayAmort.monthsToClose)} months
                     </p>
                   </div>

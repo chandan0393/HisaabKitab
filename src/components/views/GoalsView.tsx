@@ -17,7 +17,7 @@ const GOAL_PRESETS = [
   "Personal Goal",
 ];
 
-const COLORS = ["#10B981", "#6366F1", "#F59E0B", "#EC4899", "#0EA5E9", "#8B5CF6"];
+const COLORS = ["#16A36A", "#17191C", "#4E6E81", "#C88A14", "#2D8A6E", "#6B7280"];
 
 export function GoalsView() {
   const { state, addGoal, deleteGoal, contributeToGoal } = useFinance();
@@ -245,7 +245,7 @@ export function GoalsView() {
             </div>
           </div>
           <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
-            <input type="checkbox" checked={reminderEnabled} onChange={(e) => setReminderEnabled(e.target.checked)} className="h-4 w-4 accent-indigo-500" />
+            <input type="checkbox" checked={reminderEnabled} onChange={(e) => setReminderEnabled(e.target.checked)} className="h-4 w-4 accent-[#16a36a]" />
             Enable monthly goal reminders
           </label>
           <div className="flex justify-end gap-2 pt-2 border-t border-[var(--border-subtle)]">

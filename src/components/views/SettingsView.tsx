@@ -21,11 +21,11 @@ import { decryptBackupJson, encryptBackupJson } from "@/lib/crypto-backup";
 import type { AccentColor, AppState } from "@/types/finance";
 
 const ACCENTS: { id: AccentColor; label: string; hex: string }[] = [
-  { id: "indigo", label: "Indigo", hex: "#6366F1" },
-  { id: "emerald", label: "Emerald", hex: "#10B981" },
-  { id: "violet", label: "Violet", hex: "#8B5CF6" },
-  { id: "sky", label: "Sky", hex: "#0EA5E9" },
-  { id: "amber", label: "Amber", hex: "#F59E0B" },
+  { id: "emerald", label: "Emerald", hex: "#16A36A" },
+  { id: "indigo", label: "Cobalt", hex: "#3D5AF1" },
+  { id: "violet", label: "Violet", hex: "#7C4DFF" },
+  { id: "sky", label: "Sky", hex: "#0284C7" },
+  { id: "amber", label: "Amber", hex: "#C88A14" },
 ];
 
 export function SettingsView() {

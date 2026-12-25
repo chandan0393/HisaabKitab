@@ -217,9 +217,9 @@ export function AnalyticsView() {
                 <YAxis tick={{ fontSize: 11, fill: "#8b9bb5" }} axisLine={false} tickLine={false} tickFormatter={(v) => formatCurrency(v, cur, { compact: true })} />
                 <Tooltip formatter={(val: number) => formatCurrency(val, cur)} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="income" name="Income" fill="#10B981" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="expense" name="Expenses" fill="#F43F5E" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="savings" name="Net Savings" fill="#6366F1" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="income" name="Income" fill="#16A36A" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="expense" name="Expenses" fill="#3B4249" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="savings" name="Net Savings" fill="#8CCBAE" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -236,8 +236,8 @@ export function AnalyticsView() {
                 <YAxis tick={{ fontSize: 11, fill: "#8b9bb5" }} axisLine={false} tickLine={false} tickFormatter={(v) => formatCurrency(v, cur, { compact: true })} />
                 <Tooltip formatter={(val: number) => formatCurrency(val, cur)} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="thisMonth" name="This Month" stroke="#6366F1" strokeWidth={2.5} dot={{ r: 4 }} />
-                <Line type="monotone" dataKey="lastMonth" name="Last Month" stroke="#94A3B8" strokeWidth={2} strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="thisMonth" name="This Month" stroke="#16A36A" strokeWidth={2.5} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="lastMonth" name="Last Month" stroke="#8B9198" strokeWidth={2} strokeDasharray="4 4" />
               </LineChart>
             </ResponsiveContainer>
           </div>

@@ -9,14 +9,14 @@ import { formatCurrency } from "@/lib/format";
 import type { Investment, InvestmentType } from "@/types/finance";
 
 const INV_TYPES: { id: InvestmentType; label: string; color: string }[] = [
-  { id: "mutual_fund", label: "Mutual Fund / SIP", color: "#6366F1" },
-  { id: "stock", label: "Stocks / Equity", color: "#10B981" },
-  { id: "fd", label: "Fixed Deposit (FD)", color: "#0EA5E9" },
-  { id: "ppf_epf", label: "PPF / EPF", color: "#14B8A6" },
-  { id: "gold", label: "Gold / SGB", color: "#F59E0B" },
-  { id: "bond", label: "Bonds / Debt", color: "#8B5CF6" },
-  { id: "crypto", label: "Crypto", color: "#EC4899" },
-  { id: "other", label: "Other", color: "#64748B" },
+  { id: "mutual_fund", label: "Mutual Fund / SIP", color: "#16A36A" },
+  { id: "stock", label: "Stocks / Equity", color: "#0F3325" },
+  { id: "fd", label: "Fixed Deposit (FD)", color: "#4E6E81" },
+  { id: "ppf_epf", label: "PPF / EPF", color: "#2D8A6E" },
+  { id: "gold", label: "Gold / SGB", color: "#C88A14" },
+  { id: "bond", label: "Bonds / Debt", color: "#6B7280" },
+  { id: "crypto", label: "Crypto", color: "#3B4249" },
+  { id: "other", label: "Other", color: "#9CA3AF" },
 ];
 
 export function InvestmentsView() {

@@ -53,8 +53,8 @@ export const DEFAULT_DASHBOARD_WIDGETS: DashboardWidgetId[] = [
 
 const DEFAULT_SETTINGS: UserSettings = {
   currency: "INR",
-  theme: "dark",
-  accentColor: "indigo",
+  theme: "light",
+  accentColor: "emerald",
   sessionTimeoutMinutes: 30,
   pinLockHash: null,
   biometricEnabled: false,

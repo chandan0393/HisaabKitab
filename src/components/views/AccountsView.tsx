@@ -25,7 +25,7 @@ const ACCOUNT_TYPES: { id: AccountType; label: string }[] = [
   { id: "other", label: "Other Account" },
 ];
 
-const COLORS = ["#6366F1", "#10B981", "#F59E0B", "#F43F5E", "#0EA5E9", "#8B5CF6", "#14B8A6"];
+const COLORS = ["#0F3325", "#16181A", "#1C242B", "#272219", "#1E1B22", "#16A36A", "#4E6E81"];
 
 export function AccountsView() {
   const { state, addAccount, updateAccount, deleteAccount, reconcileAccount } = useFinance();
@@ -366,7 +366,7 @@ export function AccountsView() {
             <input type="number" step="0.01" required className="hk-input tabular-nums text-lg font-bold" value={stmtBalance} onChange={(e) => setStmtBalance(e.target.value)} />
           </div>
           <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
-            <input type="checkbox" checked={createAdj} onChange={(e) => setCreateAdj(e.target.checked)} className="h-4 w-4 accent-indigo-500" />
+            <input type="checkbox" checked={createAdj} onChange={(e) => setCreateAdj(e.target.checked)} className="h-4 w-4 accent-[#16a36a]" />
             Record an adjustment transaction for any difference
           </label>
           <div className="flex justify-end gap-2">

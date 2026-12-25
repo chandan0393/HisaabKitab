@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 import { PieChart as PieIcon, Plus, Trash2, AlertTriangle, Lightbulb } from "lucide-react";
 import { useFinance } from "@/components/providers/FinanceProvider";
 import { Badge, EmptyState, Modal } from "@/components/ui/Primitives";
-import { CATEGORY_EMOJI, currentMonthKey, formatCurrency } from "@/lib/format";
+import { currentMonthKey, formatCurrency } from "@/lib/format";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { computeMonthlyCategorySpend, getPreviousMonthKey } from "@/lib/analytics";
 import { EXPENSE_CATEGORIES, type ExpenseCategory } from "@/types/finance";
 
@@ -89,7 +90,7 @@ export function BudgetsView() {
               animate={{ width: `${Math.min(100, overallPct)}%` }}
               transition={{ duration: 0.7 }}
               className="h-full rounded-full"
-              style={{ background: overallPct >= 100 ? "#F43F5E" : overallPct >= 75 ? "#F59E0B" : "linear-gradient(90deg,#6366F1,#10B981)" }}
+              style={{ background: overallPct >= 100 ? "var(--danger)" : overallPct >= 75 ? "var(--warning)" : "var(--accent)" }}
             />
           </div>
           <div className="flex flex-wrap justify-between gap-2 text-xs text-[var(--text-muted)]">
@@ -109,12 +110,12 @@ export function BudgetsView() {
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {monthBudgets.map((b) => {
-            const barColor = b.pct >= 100 ? "#F43F5E" : b.pct >= 90 ? "#EF4444" : b.pct >= 75 ? "#F59E0B" : "#10B981";
+            const barColor = b.pct >= 100 ? "var(--danger)" : b.pct >= 90 ? "var(--danger)" : b.pct >= 75 ? "var(--warning)" : "var(--accent)";
             return (
               <div key={b.id} className="hk-card hk-card-hover p-5 space-y-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xl">{CATEGORY_EMOJI[b.category]}</span>
+                    <CategoryIcon category={b.category} size="md" />
                     <div>
                       <h3 className="text-sm font-bold text-[var(--text-primary)]">{b.category}</h3>
                       <p className="text-[11px] text-[var(--text-muted)]">
@@ -181,7 +182,7 @@ export function BudgetsView() {
                   <button
                     type="button"
                     onClick={() => upsertBudget(b.category, b.suggested!, mk)}
-                    className="w-full flex items-center justify-between gap-2 rounded-xl border border-indigo-500/25 bg-indigo-500/8 px-3 py-2 text-[11px] text-indigo-400 hover:bg-indigo-500/15 transition cursor-pointer"
+                    className="w-full flex items-center justify-between gap-2 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent-soft)]/50 px-3 py-2 text-[11px] text-[var(--accent-text)] hover:bg-[var(--accent-soft)] transition cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5">
                       <Lightbulb className="h-3.5 w-3.5" /> Last mo: {formatCurrency(b.prev, cur)}

@@ -363,7 +363,7 @@ export function AddTransactionModal({
                   type="checkbox"
                   checked={isReimbursable}
                   onChange={(e) => setIsReimbursable(e.target.checked)}
-                  className="h-4 w-4 accent-indigo-500"
+                  className="h-4 w-4 accent-[#16a36a]"
                 />
                 Reimbursable
               </label>

@@ -140,7 +140,7 @@ export function AssistantView() {
     good: "border-emerald-500/25 bg-emerald-500/8 text-emerald-600 dark:text-emerald-300",
     warn: "border-amber-500/25 bg-amber-500/8 text-amber-600 dark:text-amber-300",
     bad: "border-rose-500/25 bg-rose-500/8 text-rose-600 dark:text-rose-300",
-    info: "border-indigo-500/25 bg-indigo-500/8 text-indigo-600 dark:text-indigo-300",
+    info: "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]",
   };
 
   return (
@@ -165,8 +165,8 @@ export function AssistantView() {
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {chatMessages.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full text-center space-y-4 px-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white shadow-lg">
-                  <Bot className="h-7 w-7" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2D22] text-[#F7F7F4]">
+                  <Bot className="h-6 w-6" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-[var(--text-primary)]">
