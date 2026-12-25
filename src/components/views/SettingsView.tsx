@@ -124,8 +124,39 @@ export function SettingsView() {
           Settings, Integrations & Security
         </h1>
         <p className="text-xs text-[var(--text-muted)]">
-          Appearance, Android/iOS automatic detection pairing, encrypted backups, and privacy controls.
+          Manage your account, appearance, Android/iOS detection pairing, encrypted backups, and privacy controls.
         </p>
+      </div>
+
+      {/* Prominent Account & Log Out Card */}
+      <div className="hk-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0F2D22] text-sm font-extrabold text-[#F7F7F4]">
+            {(state.profile?.name || "U")[0].toUpperCase()}
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <p className="text-sm font-bold text-[var(--text-primary)] truncate">
+                {state.profile?.name || "Account"}
+              </p>
+              <Badge tone={state.profile?.provider === "supabase" ? "success" : "neutral"}>
+                {state.profile?.provider === "supabase" ? "Cloud Synced" : "Local Vault"}
+              </Badge>
+            </div>
+            <p className="text-xs text-[var(--text-muted)] truncate">{state.profile?.email}</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("Log out of Finora? Your saved account and data remain safely stored so you can log back in anytime.")) {
+              signOut();
+            }
+          }}
+          className="hk-btn-secondary shrink-0 text-xs text-[var(--danger)] border-[var(--danger)]/30 hover:bg-[var(--danger-soft)]"
+        >
+          <LogOut className="h-4 w-4" /> Log Out
+        </button>
       </div>
 
       {/* Live Backend Status */}
