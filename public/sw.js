@@ -1,6 +1,6 @@
 /* Finora Service Worker — Offline Shell & Web Push Notifications */
-const CACHE_NAME = "finora-v1";
-const STATIC_ASSETS = ["/", "/manifest.webmanifest", "/icon.svg"];
+const CACHE_NAME = "finora-v2";
+const STATIC_ASSETS = ["./", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/")))
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./")))
   );
 });
 
@@ -37,13 +37,11 @@ self.addEventListener("push", (event) => {
   let payload = {
     title: "Finora",
     body: "You have a new financial alert.",
-    url: "/",
+    url: "./",
     tag: "finora-alert",
   };
   try {
-    if (event.data) {
-      payload = { ...payload, ...event.data.json() };
-    }
+    if (event.data) payload = { ...payload, ...event.data.json() };
   } catch {
     if (event.data) payload.body = event.data.text();
   }
@@ -51,21 +49,19 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: "/icon.svg",
-      badge: "/icon.svg",
+      icon: "./icon.svg",
+      badge: "./icon.svg",
       tag: payload.tag || "finora-alert",
-      data: { url: payload.url || "/" },
+      data: { url: payload.url || "./" },
       vibrate: [120, 40, 120],
-      actions: payload.actions || [
-        { action: "open", title: "Categorize / View" },
-      ],
+      actions: payload.actions || [{ action: "open", title: "Categorize / View" }],
     })
   );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = event.notification.data?.url || "/";
+  const targetUrl = event.notification.data?.url || "./";
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {

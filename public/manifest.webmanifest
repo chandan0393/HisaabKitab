@@ -2,8 +2,8 @@
   "name": "Finora — Smart Personal Finance",
   "short_name": "Finora",
   "description": "Smart personal finance & expense tracker for iPhone, Android, and Web with automatic transaction detection, EMIs, budgets, goals, and AI insights.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#070B14",
@@ -12,31 +12,31 @@
   "categories": ["finance", "productivity", "utilities"],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/apple-touch-icon.png",
+      "src": "./apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }
   ],
   "share_target": {
-    "action": "/?tab=transactions&action=paste",
+    "action": "./?tab=transactions&action=paste",
     "method": "GET",
     "params": {
       "title": "title",
@@ -48,15 +48,15 @@
       "name": "Add Expense",
       "short_name": "Add",
       "description": "Record a new transaction quickly",
-      "url": "/?tab=transactions&action=add",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./?tab=transactions&action=add",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "AI Assistant",
       "short_name": "Ask AI",
       "description": "Ask questions about your finances",
-      "url": "/?tab=ai",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./?tab=ai",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

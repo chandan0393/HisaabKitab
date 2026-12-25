@@ -44,7 +44,7 @@ export function IosInstallBanner() {
         >
           <div className="flex items-start gap-3">
             <img
-              src="/apple-touch-icon.png"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/apple-touch-icon.png`}
               alt="Finora iOS Icon"
               className="h-11 w-11 rounded-xl shrink-0 shadow-sm"
             />

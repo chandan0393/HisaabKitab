@@ -290,8 +290,9 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
 
   // Register PWA Service Worker
   useEffect(() => {
+    const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(`${bp}/sw.js`).catch(() => {});
     }
   }, []);
 
@@ -432,14 +433,15 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
 
   // Helper to show optional browser Notification if permitted
   const maybeSendBrowserNotification = useCallback((title: string, body: string) => {
+    const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
     try {
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
         navigator.serviceWorker?.ready
           .then((reg) => {
-            reg.showNotification(title, { body, icon: "/icon.svg", badge: "/icon.svg" });
+            reg.showNotification(title, { body, icon: `${bp}/icon.svg`, badge: `${bp}/icon.svg` });
           })
           .catch(() => {
-            new Notification(title, { body, icon: "/icon.svg" });
+            new Notification(title, { body, icon: `${bp}/icon.svg` });
           });
       }
     } catch {

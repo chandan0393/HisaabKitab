@@ -2,18 +2,20 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { FinanceProvider } from "@/components/providers/FinanceProvider";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
   title: "Finora — Smart Personal Finance & Expense Tracker",
   description:
     "Track expenses, income, bank balances, EMIs, budgets, savings goals, investments, and auto-detected UPI transactions with intelligent insights.",
-  manifest: "/manifest.webmanifest",
+  manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: `${basePath}/icon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/icons/icon-192.png`, sizes: "192x192", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: `${basePath}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" },
     ],
   },
   appleWebApp: {

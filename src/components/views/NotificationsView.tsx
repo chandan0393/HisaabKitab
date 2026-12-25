@@ -55,7 +55,7 @@ export function NotificationsView() {
         .then((reg) =>
           reg.showNotification("Finora Alerts Active", {
             body: "You're all set for real-time finance alerts!",
-            icon: "/icon.svg",
+            icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`,
           })
         )
         .catch(() => {});
